@@ -20,6 +20,17 @@ public class PathFinder {
         return result;
     }
 
+    public Node[] findPath(Grid grid, int x1, int y1, int x2, int y2) {
+        var nodeStart = grid.getNode(x1, y1);
+        var nodeEnd = grid.getNode(x2, y2);
+
+        if (nodeStart == null || nodeEnd == null) {
+            return null;
+        }
+
+        return findPath(grid, nodeStart, nodeEnd);
+    }
+
     public Node[] findPath(Grid grid, Node startNode, Node endNode) {
         ArrayList<Node> toSearch = new ArrayList<>();
         ArrayList<Node> processed = new ArrayList<>();
