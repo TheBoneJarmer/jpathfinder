@@ -3,14 +3,14 @@ package be.labruyere.pathfinder;
 import java.util.ArrayList;
 
 public class PathFinder {
-    private int distance(Node node1, Node node2) {
+    private static int distance(Node node1, Node node2) {
         float x = node1.getX() - node2.getX();
         float y = node1.getY() - node2.getY();
 
         return (int)Math.sqrt((x * x) + (y * y));
     }
 
-    private Node[] getNeighbours(Grid grid, Node node) {
+    private static Node[] getNeighbours(Grid grid, Node node) {
         Node[] result = new Node[4];
         result[0] = grid.getNode(node.getX(), node.getY() - 1);
         result[1] = grid.getNode(node.getX() + 1, node.getY());
@@ -20,7 +20,7 @@ public class PathFinder {
         return result;
     }
 
-    public Node[] findPath(Grid grid, int x1, int y1, int x2, int y2) {
+    public static Node[] findPath(Grid grid, int x1, int y1, int x2, int y2) {
         var nodeStart = grid.getNode(x1, y1);
         var nodeEnd = grid.getNode(x2, y2);
 
@@ -31,7 +31,7 @@ public class PathFinder {
         return findPath(grid, nodeStart, nodeEnd);
     }
 
-    public Node[] findPath(Grid grid, Node startNode, Node endNode) {
+    public static Node[] findPath(Grid grid, Node startNode, Node endNode) {
         ArrayList<Node> toSearch = new ArrayList<>();
         ArrayList<Node> processed = new ArrayList<>();
 
