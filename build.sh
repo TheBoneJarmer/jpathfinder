@@ -29,7 +29,7 @@ cd ..
 
 echo "Generating jar"
 cd out
-JAR_OUTPUT=$(jar -cf jtiled.jar ./be/ 2>&1)
+JAR_OUTPUT=$(jar -cf jpathfinder.jar ./be/ 2>&1)
 JAR_OUTPUT_EXITCODE=$?
 
 if [[ JAR_OUTPUT_EXITCODE -ne 0 ]];
