@@ -37,7 +37,7 @@ public class PathFinder {
 
         toSearch.add(startNode);
 
-        while (toSearch.size() > 0) {
+        while (!toSearch.isEmpty()) {
             Node current = toSearch.get(0);
 
             for (Node other : toSearch) {
@@ -59,12 +59,16 @@ public class PathFinder {
                 }
 
                 ArrayList<Node> result = new ArrayList<>();
+                result.add(startNode);
 
                 for (int i=path.size() - 1; i>0; i--) {
                     result.add(path.get(i));
                 }
 
-                return result.toArray(new Node[0]);
+                // Add the end node as well
+                result.add(endNode);
+
+                return result.toArray(Node[]::new);
             }
 
             for (Node neighbor : getNeighbours(grid, current)) {
